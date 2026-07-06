@@ -454,6 +454,15 @@ FAB_API_SWAGGER_UI = utils.cast_to_boolean(
     os.environ.get("SUPERSET_ENABLE_SWAGGER_UI", False)
 )
 
+# Enables an APPLICATION_ROOT-aware Swagger UI and OpenAPI spec, for Superset
+# deployments served behind a URL prefix (reverse proxy / SUPERSET_APP_ROOT).
+# When True, the Swagger UI resolves the OpenAPI spec through APPLICATION_ROOT
+# so that ``/<prefix>/swagger/v1`` works instead of redirecting to the
+# unprefixed ``/api/<version>/_openapi``. Defaults to False (standard FAB
+# Swagger UI). Only takes effect when FAB_API_SWAGGER_UI is also enabled.
+# ex: http://localhost:8080/<prefix>/swagger/v1
+FAB_API_SWAGGER_UI_SUPERSET_APP_ROOT = False
+
 # ----------------------------------------------------
 # AUTHENTICATION CONFIG
 # ----------------------------------------------------
