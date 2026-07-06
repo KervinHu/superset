@@ -64,6 +64,11 @@ const TableSelectorWrapper = styled.div`
       color: ${theme.colorTextSecondary};
     }
 
+    .table-list-truncated {
+      color: ${theme.colorTextSecondary};
+      margin-top: ${theme.sizeUnit}px;
+    }
+
     .select {
       flex: 1;
       max-width: calc(100% - ${theme.sizeUnit + REFRESH_WIDTH}px)
@@ -339,6 +344,11 @@ const TableSelector: FunctionComponent<TableSelectorProps> = ({
       <>
         <StyledFormLabel>{label}</StyledFormLabel>
         {renderSelectRow(select, refreshLabel)}
+        {data?.hasMore && (
+          <div className="table-list-truncated">
+            {t('Some tables are not shown. Refine your search.')}
+          </div>
+        )}
       </>
     );
   }
